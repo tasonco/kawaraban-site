@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>お問い合わせ | かわらばん</title>
+<meta name="description" content="かわらばん（デジタル回覧板アプリ）へのお問い合わせフォームです。">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="page-header">
+  <a href="index.html" class="page-header__brand">
+    <img src="img/icon.png" alt="" class="page-header__icon">
+    かわらばん
+  </a>
+</header>
+
+<main>
+  <section class="contact">
+    <div class="contact__card">
+      <h1 class="contact__title">お問い合わせ</h1>
+      <p class="contact__lead">導入のご相談・料金のお問い合わせなど、お気軽にご連絡ください。内容を確認のうえ、ご入力いただいたメールアドレスへご返信します。</p>
+
+      <form class="contact__form" action="https://formsubmit.co/ro004039@gmail.com" method="POST">
+        <!-- FormSubmit の設定 -->
+        <input type="hidden" name="_subject" value="【かわらばん】お問い合わせがありました">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://tasonco.github.io/kawaraban-site/thanks.html">
+        <!-- スパム対策（人間には見えない欄。入力があると送信されない） -->
+        <input type="text" name="_honey" class="contact__honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="contact__field">
+          <label for="org">自治体名 <span class="contact__req">必須</span></label>
+          <input type="text" id="org" name="自治体名" required placeholder="例）○○町自治会">
+        </div>
+
+        <div class="contact__field">
+          <label for="name">氏名 <span class="contact__req">必須</span></label>
+          <input type="text" id="name" name="氏名" required autocomplete="name" placeholder="例）山田 太郎">
+        </div>
+
+        <div class="contact__field">
+          <label for="email">メールアドレス <span class="contact__req">必須</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="例）example@mail.com">
+        </div>
+
+        <div class="contact__field">
+          <label for="message">お問い合わせ内容 <span class="contact__req">必須</span></label>
+          <textarea id="message" name="お問い合わせ内容" rows="7" required placeholder="例）自治会の世帯数は約120世帯です。料金について教えてください。"></textarea>
+        </div>
+
+        <button type="submit" class="button">送信する</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p><a href="index.html" class="site-footer__link">トップページへ戻る</a></p>
+  <p>&copy; 2026 かわらばん</p>
+</footer>
+
+</body>
+</html>
