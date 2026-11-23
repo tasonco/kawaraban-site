@@ -427,6 +427,24 @@ section {
   color: var(--accent);
 }
 
+.onboarding__leads {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.onboarding__leads .onboarding__lead + .onboarding__lead {
+  margin-top: 0.6em;
+}
+
+.onboarding__num {
+  font-size: 1.25em;
+  font-weight: 900;
+  color: var(--accent);
+  margin-right: 0.15em;
+}
+
 .onboarding__lead {
   margin: 0;
   font-size: clamp(0.85rem, 1.8vw, 1rem);
