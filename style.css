@@ -480,6 +480,12 @@ section {
   color: var(--gray-text);
 }
 
+/* ?towncode= で埋め込んだ登録コード */
+.onboarding__towncode {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
 .onboarding__arrow {
   flex: 0 0 auto;
   color: var(--accent);

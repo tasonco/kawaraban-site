@@ -32,3 +32,26 @@ document.addEventListener('DOMContentLoaded', () => {
 
   wrappers.forEach((wrapper) => observer.observe(wrapper));
 });
+
+// ?towncode=xxxxxxxx（8文字の英数字）付きで開かれたら、登録手順の説明に
+// その登録コードを埋め込む。形式に合わない値や指定なしのときは元の文言のまま。
+// URLの値をそのまま innerHTML に入れるとスクリプトを仕込まれるので、textContent で組み立てる。
+document.addEventListener('DOMContentLoaded', () => {
+  const caption = document.getElementById('towncode-caption');
+  if (!caption) return;
+
+  const towncode = new URLSearchParams(window.location.search).get('towncode');
+  if (!towncode || !/^[A-Za-z0-9]{8}$/.test(towncode)) return;
+
+  const label = document.createElement('b');
+  label.textContent = '登録コード';
+  const code = document.createElement('span');
+  code.className = 'onboarding__towncode';
+  code.textContent = towncode;
+  caption.replaceChildren(
+    label,
+    'の欄に「',
+    code,
+    '」と入力してください。'
+  );
+});
