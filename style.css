@@ -451,6 +451,11 @@ section {
   color: var(--gray-text);
 }
 
+.onboarding__lead--center {
+  text-align: center;
+  line-height: 1.9;
+}
+
 .onboarding__steps {
   margin-top: 40px;
   display: flex;
