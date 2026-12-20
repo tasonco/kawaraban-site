@@ -533,6 +533,26 @@ section {
   font-weight: bold;
 }
 
+/* ?towncode= 指定時だけ説明文の下に出す「登録コードをコピー」ボタン（script.js で追加） */
+/* 幅はiPhone画像の列幅の8割。文字は列幅に合わせて縮め（cqw）、9文字が必ず1行に収まるようにする。
+   コンテナクエリ非対応の古いブラウザでは 0.65rem 固定になる。 */
+#towncode-caption {
+  container-type: inline-size;
+}
+
+/* .button はこの下で定義されていて同じ詳細度だと後勝ちで上書きされるので、.button.onboarding__copy で指定する */
+.button.onboarding__copy {
+  display: block;
+  width: 80%;
+  margin: 10px auto 0;
+  padding: 6px 2px;
+  font-size: 0.65rem;
+  font-size: min(0.75rem, 7cqw);
+  letter-spacing: 0;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
 .onboarding__arrow {
   grid-row: 1;
   align-self: center;

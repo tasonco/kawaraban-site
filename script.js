@@ -48,10 +48,55 @@ document.addEventListener('DOMContentLoaded', () => {
   const code = document.createElement('span');
   code.className = 'onboarding__towncode';
   code.textContent = towncode;
+  // 説明文の下に「登録コードをコピー」ボタンを置く（アプリの入力欄に貼り付けられるように）
+  const copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'button onboarding__copy';
+  copyButton.textContent = '登録コードをコピー';
+  let resetTimer;
+  copyButton.addEventListener('click', async () => {
+    const ok = await copyText(towncode);
+    copyButton.textContent = ok ? 'コピーしました' : 'コピーできませんでした';
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      copyButton.textContent = '登録コードをコピー';
+    }, 2000);
+  });
+
   caption.replaceChildren(
     label,
     'の欄に「',
     code,
-    '」と入力してください。'
+    '」と入力してください。',
+    copyButton
   );
 });
+
+// クリップボードにコピーする。Clipboard API が使えない古いブラウザでは
+// 一時的な textarea を選択して execCommand('copy') で代用する。
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // 下の代替手段を試す
+    }
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  textarea.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (_) {
+    ok = false;
+  }
+  textarea.remove();
+  return ok;
+}
