@@ -456,18 +456,38 @@ section {
   line-height: 1.9;
 }
 
+/* iPhone画像の行と説明文の行を分けたグリッドにする。
+   説明文の行数がステップごとに違っても（?towncode= で文言が長くなる等）
+   iPhoneの上端がずれず、矢印はiPhoneの行の縦中央に来る。
+   .onboarding__step は display: contents にして、中の画像・説明文を直接グリッドに置く。 */
 .onboarding__steps {
   margin-top: 40px;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 220px) auto minmax(0, 220px) auto minmax(0, 220px) auto minmax(0, 220px);
   justify-content: center;
-  gap: clamp(8px, 2vw, 20px);
+  column-gap: clamp(8px, 2vw, 20px);
 }
 
 .onboarding__step {
-  flex: 1;
-  max-width: 220px;
+  display: contents;
 }
+
+.onboarding__step > .onboarding__phone {
+  grid-row: 1;
+}
+
+.onboarding__step > .onboarding__caption {
+  grid-row: 2;
+}
+
+.onboarding__step:nth-child(1) > * { grid-column: 1; }
+.onboarding__arrow:nth-child(2)    { grid-column: 2; }
+.onboarding__step:nth-child(3) > * { grid-column: 3; }
+.onboarding__arrow:nth-child(4)    { grid-column: 4; }
+.onboarding__step:nth-child(5) > * { grid-column: 5; }
+.onboarding__arrow:nth-child(6)    { grid-column: 6; }
+.onboarding__step:nth-child(7) > * { grid-column: 7; }
 
 .onboarding__phone {
   border-radius: 20px;
@@ -487,7 +507,8 @@ section {
 }
 
 .onboarding__arrow {
-  flex: 0 0 auto;
+  grid-row: 1;
+  align-self: center;
   color: var(--accent);
   font-size: clamp(1.2rem, 2.6vw, 1.8rem);
 }
@@ -698,11 +719,17 @@ section {
     width: min(60vw, 260px);
   }
 
+  /* 縦並びのときはグリッドをやめて、元の縦一列に戻す */
   .onboarding__steps {
+    display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: clamp(8px, 2vw, 20px);
   }
 
   .onboarding__step {
+    display: block;
+    width: 100%;
     max-width: 200px;
   }
 
