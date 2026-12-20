@@ -490,8 +490,35 @@ section {
 .onboarding__step:nth-child(7) > * { grid-column: 7; }
 
 .onboarding__phone {
+  position: relative;
   border-radius: 20px;
   overflow: hidden;
+}
+
+/* スクリーンショット上の「ここを操作する」部分を囲む点滅枠。
+   位置は画像に対する % で各 span の style（--l/--t/--w/--h）に書いてあるので、
+   画像を差し替えたら測り直すこと。 */
+.onboarding__hl {
+  position: absolute;
+  left: var(--l);
+  top: var(--t);
+  width: var(--w);
+  height: var(--h);
+  border: 2.5px solid rgba(226, 73, 90, 0.8);
+  border-radius: 10px;
+  pointer-events: none;
+  animation: onboarding-blink 1.2s ease-in-out infinite;
+}
+
+@keyframes onboarding-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .onboarding__hl {
+    animation: none;
+  }
 }
 
 .onboarding__caption {
