@@ -72,6 +72,29 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 });
 
+// URLの末尾に #install（「インストールする」セクションのid）が付いていたら、そこへ移動する。
+// 移動自体はブラウザが行うが、その時点では上の画像（サイズ未指定）がまだ読み込まれておらず、
+// 読み込み後にページが伸びて着地点がずれる。そのため全部読み込み終わった時点で合わせ直す。
+// 読み込み中に利用者が自分でスクロールし始めていたら、邪魔しないよう合わせ直さない。
+(() => {
+  if (!window.location.hash) return;
+  let userScrolled = false;
+  const markScrolled = () => { userScrolled = true; };
+  ['wheel', 'touchstart', 'keydown'].forEach((type) =>
+    window.addEventListener(type, markScrolled, { once: true, passive: true })
+  );
+  window.addEventListener('load', () => {
+    if (userScrolled) return;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    } catch (_) {
+      return;
+    }
+    if (target) target.scrollIntoView({ block: 'start' });
+  });
+})();
+
 // クリップボードにコピーする。Clipboard API が使えない古いブラウザでは
 // 一時的な textarea を選択して execCommand('copy') で代用する。
 async function copyText(text) {
