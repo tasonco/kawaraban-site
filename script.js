@@ -73,25 +73,58 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // URLの末尾に #install（「インストールする」セクションのid）が付いていたら、そこへ移動する。
-// 移動自体はブラウザが行うが、その時点では上の画像（サイズ未指定）がまだ読み込まれておらず、
-// 読み込み後にページが伸びて着地点がずれる。そのため全部読み込み終わった時点で合わせ直す。
-// 読み込み中に利用者が自分でスクロールし始めていたら、邪魔しないよう合わせ直さない。
+// ブラウザ任せ・読み込み完了時に1回合わせるだけだと、移動するときとしないときがあった。
+// 原因: 上の画像（サイズ未指定）や Google Fonts の日本語フォント（小分けのファイルで、
+// load の後に届くこともある）が後から反映されるとページの高さが変わり、着地点がずれる。
+// しかも html の scroll-behavior: smooth のせいで合わせ直しがアニメーションになり、途中でずれる。
+// そこで、フォントと画像が出そろって少し経つまでの間は、ページの高さが変わるたびに
+// アニメーションなしで合わせ直し続ける。利用者が触ったりスクロールしたりしたら、その時点でやめる。
 (() => {
   if (!window.location.hash) return;
-  let userScrolled = false;
-  const markScrolled = () => { userScrolled = true; };
-  ['wheel', 'touchstart', 'keydown'].forEach((type) =>
-    window.addEventListener(type, markScrolled, { once: true, passive: true })
+  let target = null;
+  try {
+    target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  } catch (_) {
+    return;
+  }
+  if (!target) return;
+
+  // 再読み込み時に、ブラウザが前回のスクロール位置を後から復元して上書きするのを防ぐ
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  const root = document.documentElement;
+  const originalBehavior = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+
+  let active = true;
+  let observer = null;
+  const pin = () => {
+    if (active) target.scrollIntoView({ block: 'start' });
+  };
+  const stop = () => {
+    if (!active) return;
+    active = false;
+    if (observer) observer.disconnect();
+    root.style.scrollBehavior = originalBehavior;
+  };
+
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach((type) =>
+    window.addEventListener(type, stop, { once: true, passive: true })
   );
+
+  if ('ResizeObserver' in window) {
+    observer = new ResizeObserver(pin);
+    observer.observe(document.body);
+  }
+  pin();
+
   window.addEventListener('load', () => {
-    if (userScrolled) return;
-    let target = null;
-    try {
-      target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-    } catch (_) {
-      return;
-    }
-    if (target) target.scrollIntoView({ block: 'start' });
+    pin();
+    const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
+    fontsReady.then(() => {
+      pin();
+      setTimeout(stop, 1500);
+    });
   });
 })();
 
